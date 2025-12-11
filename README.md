@@ -7,6 +7,8 @@ This is an experiment using:
 - A bound RDS PostgreSQL instance named "baodb"
 - A KMS instance provisioned in some AWS account somewhere and a IAM user with access to encrypt, decrypt, and describe the key
 
+You end up with something like this:
+
 ```
                  ┌────────────────────────┐               ┌───────────────┐
                  │ Cloud.gov PaaS         │               │ AWS RDS       │
@@ -25,6 +27,7 @@ This is an experiment using:
 
 To use:
 
+- Download a `bao` x86_64 binary by running `./get-bao.sh`
 - Provision a KMS instance and IAM user with encrypt, decrypt, and describe permission on the instance.
   - Make sure you can run the following using the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY values for your user:
 
