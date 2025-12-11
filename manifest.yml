@@ -1,0 +1,26 @@
+---
+version: 1
+applications:
+  - name: bao
+    path: .
+    buildpacks:
+      - binary_buildpack
+    health-check-type: http
+    health-check-http-endpoint: /v1/sys/seal-status
+    instances: 1
+    memory: 1gb
+    command: ./bao server -config=bao.conf
+    random-route: true
+    services:
+      - baodb
+    env:
+      # Note available vars for OpenBao here - https://openbao.org/docs/commands/#environment-variables
+      # Listen on the default expected by CF
+      VAULT_ADDR: http://0.0.0.0:8080
+      #VAULT_PG_CONNECTION_URL: - Set in .profile
+      AWS_REGION: ((aws-region))
+      # This would be replaced by vars from the KMS SSB binding
+      AWS_ACCESS_KEY_ID: ((aws-access-key-id))
+      AWS_SECRET_ACCESS_KEY: ((aws-secret-access-key))
+      VAULT_SEAL_TYPE: awskms
+      VAULT_AWSKMS_SEAL_KEY_ID: ((aws-kms-key-id))

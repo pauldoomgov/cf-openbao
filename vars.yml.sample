@@ -1,0 +1,7 @@
+---
+# Keep this safe - You can create ENV.vars.yml - *vars.yml is ignored in Git/CF
+aws-region: us-east-1
+aws-access-key-id: haha
+aws-secret-access-key: youwish
+aws-kms-key-id: whatever
+
