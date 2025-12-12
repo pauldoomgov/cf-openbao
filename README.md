@@ -57,9 +57,17 @@ curl https://FQDN/v1/sys/seal-status
 
 cf ssh YOUR-BAO-NAME
 cd app
-./bao status # Verify the service is running
-./bao operator init # Populate the datebase and generate sealing keys, which are stored in KMS
-./bao status # sealed should show as "false" indicating the KMS autoseal is working
+
+# Verify the service is running
+./bao status
+
+# Populate the database and KMS stored unseal key and return recovery keys.
+# A root key is also generated that should only be used for initial setup
+# then revoked.
+./bao operator init
+
+ # "sealed"" should show as "false" indicating the KMS autoseal is working
+./bao status
 ```
 
 At this point the `bao` service is ready to use. You can use `bao` from SSH to manage the instance. On restart/restage `bao` should auto-unseal.
